@@ -1,0 +1,58 @@
+{
+  "checkedUtc": "2026-12-21T15:00:00.324093+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.17487/RFC9861",
+      "crossrefDoi": "10.17487/rfc9861",
+      "title": "KangarooTwelve and TurboSHAKE",
+      "crossrefTitle": [
+        "KangarooTwelve and TurboSHAKE"
+      ],
+      "authors": [
+        "B. Viguier"
+      ],
+      "editors": [
+        "D. Wong",
+        "G. Van Assche",
+        "Q. Dang",
+        "J. Daemen"
+      ],
+      "year": 2025,
+      "publisher": "RFC Editor",
+      "venue": "RFC 9861",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc9861",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9861",
+      "catalogId": null,
+      "catalogRowAtCheck": null,
+      "citation": "B. Viguier, D. Wong (editor), G. Van Assche (editor), Q. Dang (editor), J. Daemen (editor). KangarooTwelve and TurboSHAKE. RFC 9861, 2025.",
+      "catalogSearchNote": "No matching row returned by DOI and defining-title searches over both bounded halves of the catalog. Publisher metadata verified; catalog identity remains unresolved.",
+      "editionNote": "RFC 9861 specifies KangarooTwelve and TurboSHAKE. It is the XOF component reference, not the VDAF draft. The four editor roles are retained separately from B. Viguier."
+    }
+  ],
+  "otherReferences": [
+    {
+      "label": "VDAF construction baseline",
+      "citation": "Richard Barnes, David Cook, Christopher Patton, Phillipp Schoppmann. Verifiable Distributed Aggregation Functions. draft-irtf-cfrg-vdaf-22, Internet-Draft (work in progress), 14 August 2026.",
+      "doi": null,
+      "catalogId": null,
+      "checkedUtc": "2026-12-21",
+      "officialSource": "https://datatracker.ietf.org/doc/draft-irtf-cfrg-vdaf/22/",
+      "linkLabel": "Versioned Internet-Draft",
+      "noDoiReason": "The publisher provides a versioned Internet-Draft without a DOI.",
+      "note": "The lab’s pinned Prio3 draft baseline, separately identified from the TurboSHAKE component RFC.",
+      "title": "Verifiable Distributed Aggregation Functions",
+      "authors": [
+        "Richard Barnes",
+        "David Cook",
+        "Christopher Patton",
+        "Phillipp Schoppmann"
+      ],
+      "year": 2026,
+      "date": "2026-08-14",
+      "version": "draft-irtf-cfrg-vdaf-22",
+      "editionNote": "The catalog title match EP2023-0130 is a 2023 ePrint by Hannah Davis, not this four-author IRTF draft. No catalog identity is assigned by title alone."
+    }
+  ]
+}

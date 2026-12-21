@@ -402,3 +402,14 @@ production utility or performance claim.
 *One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **VDAF construction baseline.** Richard Barnes, David Cook, Christopher Patton, Phillipp Schoppmann. Verifiable Distributed Aggregation Functions. draft-irtf-cfrg-vdaf-22, Internet-Draft (work in progress), 14 August 2026. [Versioned Internet-Draft](https://datatracker.ietf.org/doc/draft-irtf-cfrg-vdaf/22/). The lab’s pinned Prio3 draft baseline, separately identified from the TurboSHAKE component RFC.
+- **TurboSHAKE component.** B. Viguier, D. Wong (editor), G. Van Assche (editor), Q. Dang (editor), J. Daemen (editor). KangarooTwelve and TurboSHAKE. RFC 9861, 2025. [doi:10.17487/RFC9861](https://doi.org/10.17487/RFC9861). The TurboSHAKE and KangarooTwelve XOF specification. RFC 9861 is an Informational component reference, separate from the VDAF draft.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

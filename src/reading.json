@@ -1,0 +1,21 @@
+[
+  {
+    "label": "VDAF construction baseline",
+    "citation": "Richard Barnes, David Cook, Christopher Patton, Phillipp Schoppmann. Verifiable Distributed Aggregation Functions. draft-irtf-cfrg-vdaf-22, Internet-Draft (work in progress), 14 August 2026.",
+    "doi": null,
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "officialSource": "https://datatracker.ietf.org/doc/draft-irtf-cfrg-vdaf/22/",
+    "linkLabel": "Versioned Internet-Draft",
+    "noDoiReason": "The publisher provides a versioned Internet-Draft without a DOI.",
+    "note": "The lab’s pinned Prio3 draft baseline, separately identified from the TurboSHAKE component RFC."
+  },
+  {
+    "doi": "10.17487/RFC9861",
+    "citation": "B. Viguier, D. Wong (editor), G. Van Assche (editor), Q. Dang (editor), J. Daemen (editor). KangarooTwelve and TurboSHAKE. RFC 9861, 2025.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "label": "TurboSHAKE component",
+    "note": "The TurboSHAKE and KangarooTwelve XOF specification. RFC 9861 is an Informational component reference, separate from the VDAF draft."
+  }
+]
