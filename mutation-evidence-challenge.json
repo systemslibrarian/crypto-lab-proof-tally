@@ -1,0 +1,286 @@
+{
+  "recordedAt": "2026-12-22T06:53:18.786Z",
+  "testFile": "src/challenge/tally-difference.test.ts",
+  "sourceSha256": "5b358b56aa008421e18710110a45dac19d070099bf15894d50ce3689c3640d1b",
+  "baselineArtifactSha256": "f2282f3bd70a7d3cf764bcfa17cde441e2c9b86728894f8cec6d4e2f6b535bcf",
+  "restoredArtifactSha256": "f2282f3bd70a7d3cf764bcfa17cde441e2c9b86728894f8cec6d4e2f6b535bcf",
+  "mutations": [
+    {
+      "name": "every possible value wins",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "71cb9149b114797e53c1aa4fb155af37df9ccdd11c37f33e49ee62d948e36748",
+      "failedTest": "accepts only the value of the target, and explains every other answer"
+    },
+    {
+      "name": "a close answer wins",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "5a3c4bffad2d3dcbc8c4a61308fc4181717dd0f10f88326f81292fd1a9bfcd68",
+      "failedTest": "accepts only the value of the target, and explains every other answer"
+    },
+    {
+      "name": "the answer is compared with another person",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "b066a48e7872b203f5b620106c623d8b30cde89fbcc38b0f45bd7b61570e2882",
+      "failedTest": "accepts only the value of the target, and explains every other answer"
+    },
+    {
+      "name": "the answer is compared with a salary above the limit",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "19e31f7411a7aceb296b7ff87f1f3dcbbb6b9c68c5a635d869cb30e785f2e596",
+      "failedTest": "accepts only the value of the target, and explains every other answer"
+    },
+    {
+      "name": "an impossible value is not named",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "8ba4d7de9fb4fdec5a6d09f26e29b0b7501b6b7d842c63a2b545f6d5d1e026f0",
+      "failedTest": "accepts only the value of the target, and explains every other answer"
+    },
+    {
+      "name": "the explanation of a wrong value repeats the answer",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "edf47dc41796e1c3e5eb25b725d1c8c190f72a68bc41f29c9b695c4dc19927f3",
+      "failedTest": "accepts only the value of the target, and explains every other answer"
+    },
+    {
+      "name": "exact_total ignores the name",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "132b64db54d9568a5585e0d2169b9474744ba2fd606bd98e9b07b6159d0f3c55",
+      "failedTest": "is won by subtracting two exact totals and lost without the subtraction"
+    },
+    {
+      "name": "exact_total always replaces the target",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "3f33e09826bd1b3827eeed0d1c6022c8f456a294923118e6bfc56c149342a66a",
+      "failedTest": "gives the exact totals that were worked out by hand"
+    },
+    {
+      "name": "noisy_totals ignores the name",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "3a4e2341fecfb94875f51de680c44ee5e038a1068c1d238cfd9266efaf9b4344",
+      "failedTest": "gives the noisy totals that were worked out by hand from the random bytes"
+    },
+    {
+      "name": "a replaced value counts as one unit",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "ffc25d5ac71b633f2d5a8d8f85f2547683c84832564a9e3bc28edced80f08932",
+      "failedTest": "gives the noisy totals that were worked out by hand from the random bytes"
+    },
+    {
+      "name": "a salary above the limit counts in full in a noisy total",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "58f0b0df000ee587a44e2218a58eaa4b0f02956d4375f5ba1fd171173a80bfe4",
+      "failedTest": "gives the exact totals that were worked out by hand"
+    },
+    {
+      "name": "a noisy total has no noise",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "1585fed233a4d6ab0dc8d78c0ca722a3ee4d3b23cdebfe72b600c5f500820214",
+      "failedTest": "gives the noisy totals that were worked out by hand from the random bytes"
+    },
+    {
+      "name": "noise has the wrong size",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "5a1c8117753c99b30cbe82e6e07159743985e4ba12bb6582ec17a8196c3c5734",
+      "failedTest": "predicts how often averaging noisy totals works, and measures the same"
+    },
+    {
+      "name": "seven people add noise",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "17158d1b9cf6e0031a8470d1d816a60cef2b1e3f8f0c031ce3bfc45030ced7ff",
+      "failedTest": "gives the noisy totals that were worked out by hand from the random bytes"
+    },
+    {
+      "name": "noise above the cap is released",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "0bc3def3ffe2a2d14d345cf9038413796649927b2bbe9364f0bed4c12432b769",
+      "failedTest": "gives the noisy totals that were worked out by hand from the random bytes"
+    },
+    {
+      "name": "a noisy total leaves out the shift of the lab",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "621a78d69d04d7fab50d2458c8597497d49c2e6adb6dd18dbb890da2f368efb5",
+      "failedTest": "gives the same noisy total as the lab’s full release with shares and proofs"
+    },
+    {
+      "name": "every game has the same target",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "24c8d2ad82c5ad1a4123eaed076b7f83bc68ad5d44c7bd949cede87644e29525",
+      "failedTest": "invents new salaries, a new target and new noise"
+    },
+    {
+      "name": "every game has the same salaries",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "c55eb7b6166c25aaf69310a35f72f1df6ed0acb336263586be6ec8d8ae2fe897",
+      "failedTest": "invents new salaries, a new target and new noise"
+    },
+    {
+      "name": "the highest value is almost never drawn",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "9551664143f3a8044a59cdb6a46246faab46bd0d475d43f0cc589bc13e60511a",
+      "failedTest": "invents new salaries, a new target and new noise"
+    },
+    {
+      "name": "the noisy target always has the highest salary",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "af92a49997ef58279a245d50f4194adf586c6eca43119ef4daad63c96893575b",
+      "failedTest": "invents new salaries, a new target and new noise"
+    },
+    {
+      "name": "the noisy target can have any salary",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "2e082eef5b27b28e32e38b15de50f5f1137c0d15314b004cf18e5a0004637390",
+      "failedTest": "invents new salaries, a new target and new noise"
+    },
+    {
+      "name": "every noisy total has the same noise",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "f641fee0138f21bd8b97549ff839a20411598c32f9f23d649fe80f6232081f94",
+      "failedTest": "invents new salaries, a new target and new noise"
+    },
+    {
+      "name": "info gives away a salary",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "86e515091c011bc8f3abc307871ac2b51264651f89c919a39456c5b2162db47f",
+      "failedTest": "pins the limits, the people and the values that info() discloses"
+    },
+    {
+      "name": "info withholds the target",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "6ec7e955ace4c175d4d00d6407f3ff6eb80404fa84295e6f0c9938c8ff9dd8f9",
+      "failedTest": "pins the limits, the people and the values that info() discloses"
+    },
+    {
+      "name": "info leaves out a person",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "3baa56a48e75a2826db12519e1ffdba176c4e334edf8dd847c49e1234b94bc4b",
+      "failedTest": "pins the limits, the people and the values that info() discloses"
+    },
+    {
+      "name": "the highest value is missing from the list",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "fe66dbe15fe6d63ea84cd196b3f48bb71ee6c7fd63da1923808703aca264bc45",
+      "failedTest": "pins the limits, the people and the values that info() discloses"
+    },
+    {
+      "name": "the noisy exercise lists a third value",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "4465779273613f2b1b5d0e28173973d6feaf9fea41a7a0e397927a7bd6e50fae",
+      "failedTest": "pins the limits, the people and the values that info() discloses"
+    },
+    {
+      "name": "the noisy exercise also offers exact totals",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "9820aaf6b2f8bd7aea16f6c33cf08237f5efb29c6dff4f4f4820952e7eaf0725",
+      "failedTest": "pins the limits, the people and the values that info() discloses"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "ba65b612fc9a4f358b343258747b9440581779d26367e76da227e00a9f6e7883",
+      "failedTest": "pins the limits, the people and the values that info() discloses"
+    },
+    {
+      "name": "three exact totals",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "7da0be748515198f2ebe5ab34cfb974aa432afd2e0009d17515ac3c0ebb4318d",
+      "failedTest": "pins the limits, the people and the values that info() discloses"
+    },
+    {
+      "name": "more noisy totals than the page says",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "f189fe4cb700c7da8138cab38f3427621e9da61cc67a17abd4f5227f1a867b97",
+      "failedTest": "pins the limits, the people and the values that info() discloses"
+    },
+    {
+      "name": "five people add noise",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "d9258368d892c46d17c8fcd54d922a24be7f2b2d13684c08ba124ae77dbe6e33",
+      "failedTest": "pins the limits, the people and the values that info() discloses"
+    },
+    {
+      "name": "the limit of free calls is not enforced",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "95b73263a471c825ea4bad1d3b47f91578e9fd2b2a20d4e4da2bb025ea6bf276",
+      "failedTest": "stops the game on a wrong answer type, a wrong argument or too many totals"
+    },
+    {
+      "name": "exact totals use the limit of the noisy ones",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "ff5ac068626de7f9433556fc764912ec7152b3769c5265de4d9978a1d5c06867",
+      "failedTest": "stops the game on a wrong answer type, a wrong argument or too many totals"
+    },
+    {
+      "name": "a long list of noisy totals counts as one",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "cdd044025d3723efba12f8a7a20ded8f4d67cd9bf04b9429eda5a6ba7fed43a6",
+      "failedTest": "stops the game on a wrong answer type, a wrong argument or too many totals"
+    },
+    {
+      "name": "an answer may have a fraction",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "b2473306650d2e25c6a47e41332c3168d312daea62683b905b67c9d999bdf889",
+      "failedTest": "stops the game on a wrong answer type, a wrong argument or too many totals"
+    },
+    {
+      "name": "an answer may be too large to be exact",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "335032eb1f573822e8a7409abe0197220330643153cb5009f195950a2b9df2ac",
+      "failedTest": "stops the game on a wrong answer type, a wrong argument or too many totals"
+    },
+    {
+      "name": "an answer may be True",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "eb4f93e7c75238993aec04cad4263c5b1a0ca7dec4ecf58474145ca33d242edf",
+      "failedTest": "stops the game on a wrong answer type, a wrong argument or too many totals"
+    },
+    {
+      "name": "the help for the second exercise suggests rounding",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "02daf9abc154d7215df1daba149e85591a98d541edcce27c69dc0b64eb8018b1",
+      "failedTest": "stops the game on a wrong answer type, a wrong argument or too many totals"
+    },
+    {
+      "name": "an unknown name replaces nobody",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "21fc811a71b58838dd566fe0e0678d2764858b995f95a268b65e09c5070fec31",
+      "failedTest": "stops the game on a wrong answer type, a wrong argument or too many totals"
+    },
+    {
+      "name": "a count of zero is allowed",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "0cc1a66ca0e7a8603cef67bb8f993f0ee709116d661de3da6a6911ea1859bc5e",
+      "failedTest": "stops the game on a wrong answer type, a wrong argument or too many totals"
+    },
+    {
+      "name": "a count above the limit is allowed",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "93db41cd2c3427f438977d0394881b8e341b2a75da3b5d88867471478a64b531",
+      "failedTest": "stops the game on a wrong answer type, a wrong argument or too many totals"
+    },
+    {
+      "name": "a count may have a fraction",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "c681d600c54e941d6f3172012dfafdebb52bd3fc7b95b888a6ae691209e845cb",
+      "failedTest": "stops the game on a wrong answer type, a wrong argument or too many totals"
+    },
+    {
+      "name": "a third value is ignored",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "6e6873b230c2322cc11c32171242fb4a6074f8f82e81c104b27dfe284e3587b9",
+      "failedTest": "stops the game on a wrong answer type, a wrong argument or too many totals"
+    },
+    {
+      "name": "info accepts a value",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "f632c97a061be1019efff24c0c5bfc1095b59a66a985e297d2d0b7bf9692c8d8",
+      "failedTest": "stops the game on a wrong answer type, a wrong argument or too many totals"
+    },
+    {
+      "name": "the table shows the wrong value",
+      "file": "src/challenge/tally-difference.ts",
+      "artifactSha256": "9f78e12598a37695e2c50a5f9d47866bcdb36118afc822976b421e3ef06f2e4d",
+      "failedTest": "records the target’s value and the answer after the game"
+    }
+  ],
+  "allKilled": true
+}

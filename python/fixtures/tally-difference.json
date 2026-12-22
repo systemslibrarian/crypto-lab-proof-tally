@@ -1,0 +1,170 @@
+{
+  "source": "The payroll of this lab's Distributed DP exhibit (invented people). Noise: Canonne, Kamath and Steinke, The Discrete Gaussian for Differential Privacy, Algorithms 1 and 2, with scale 50, used by each person with probability 9/10.",
+  "computed_with": "A separate script: integer arithmetic for the totals, random bytes written by hand from the two algorithms for a chosen noise, and for the success rates a sum over the number of active people, whose noise together is a difference of two negative binomial numbers. full_totals_only: the exact distributions of the noise and of the eleven other values, added by repeated convolution. No code of this lab or of this kit was used.",
+  "target": "Lane",
+  "people": [
+    {
+      "name": "Avery",
+      "salary_dollars": 84200,
+      "units": 16
+    },
+    {
+      "name": "Blair",
+      "salary_dollars": 91750,
+      "units": 18
+    },
+    {
+      "name": "Cameron",
+      "salary_dollars": 76300,
+      "units": 15
+    },
+    {
+      "name": "Devon",
+      "salary_dollars": 108400,
+      "units": 21
+    },
+    {
+      "name": "Ellis",
+      "salary_dollars": 88750,
+      "units": 17
+    },
+    {
+      "name": "Frankie",
+      "salary_dollars": 95600,
+      "units": 19
+    },
+    {
+      "name": "Gray",
+      "salary_dollars": 112300,
+      "units": 22
+    },
+    {
+      "name": "Harper",
+      "salary_dollars": 79900,
+      "units": 15
+    },
+    {
+      "name": "Indigo",
+      "salary_dollars": 101250,
+      "units": 20
+    },
+    {
+      "name": "Jordan",
+      "salary_dollars": 93400,
+      "units": 18
+    },
+    {
+      "name": "Kai",
+      "salary_dollars": 86500,
+      "units": 17
+    },
+    {
+      "name": "Lane",
+      "salary_dollars": 480000,
+      "units": 50
+    }
+  ],
+  "salary_steps": [
+    {
+      "salary_dollars": 0,
+      "units": 0
+    },
+    {
+      "salary_dollars": 4999,
+      "units": 0
+    },
+    {
+      "salary_dollars": 5000,
+      "units": 1
+    },
+    {
+      "salary_dollars": 249999,
+      "units": 49
+    },
+    {
+      "salary_dollars": 250000,
+      "units": 50
+    },
+    {
+      "salary_dollars": 254999,
+      "units": 50
+    }
+  ],
+  "exact_total_full": 248,
+  "exact_total_without_target": 198,
+  "noisy_totals": [
+    {
+      "replaced": null,
+      "random_bytes_hex": "0025310101000c00000c00010001010009000000010001000100010001010100013101000804310101",
+      "noise": [
+        37,
+        -112,
+        0,
+        250,
+        -1,
+        4
+      ],
+      "total": 426
+    },
+    {
+      "replaced": "Lane",
+      "random_bytes_hex": "003f0d310001010000000101001e006331310001000101010f000000010001000100010100000001000c31010109",
+      "noise": [
+        -63,
+        0,
+        149,
+        -200,
+        12,
+        0
+      ],
+      "total": 96
+    },
+    {
+      "replaced": "Blair",
+      "random_bytes_hex": "002e310001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010101002e3100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000101000031310101000000010101090001310101",
+      "noise": [
+        4096,
+        -4096,
+        49,
+        50,
+        0,
+        1
+      ],
+      "total": 330
+    }
+  ],
+  "above_the_cap_bytes_hex": "002f310001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010101",
+  "noise_of_one_person": {
+    "probability_of_0": 0.108999700012,
+    "probability_of_1": 0.008821494012,
+    "probability_of_minus_50": 0.003310804611,
+    "variance": 4499.850003
+  },
+  "averaging_attack": [
+    {
+      "pairs": 1,
+      "success": 0.544579998
+    },
+    {
+      "pairs": 10,
+      "success": 0.633624804
+    },
+    {
+      "pairs": 50,
+      "success": 0.77673348
+    },
+    {
+      "pairs": 100,
+      "success": 0.859058493
+    },
+    {
+      "pairs": 200,
+      "success": 0.935938208
+    }
+  ],
+  "full_totals_only": {
+    "totals": 400,
+    "compare_with": 300,
+    "success": 0.691093402
+  }
+}

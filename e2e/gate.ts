@@ -26,12 +26,24 @@ async function expectNoHorizontalOverflow(page: Page, label: string): Promise<vo
   expect(overflow.width, `no horizontal document overflow in ${label}`).toBeLessThanOrEqual(overflow.viewport + 1)
 }
 
+/**
+ * axe never decides the contrast of a single symbol such as a check mark. The Challenge has two of
+ * them, both aria-hidden beside the same result in words. auditContrast() below measures them with
+ * all other text. Any other element, rule or reason in the same result still fails.
+ */
+function onlyChallengeIcons(result: { id: string; nodes: { target: unknown[]; any: { data: unknown }[] }[] }): boolean {
+  return result.id === 'color-contrast' && result.nodes.every((node) =>
+    ['#student-state-icon', '#student-trial-icon'].includes(node.target.join(' ')) &&
+    node.any.every((check) => (check.data as { messageKey?: string } | null)?.messageKey === 'nonBmp'))
+}
+
 async function scan(page: Page, label: string): Promise<void> {
   await settle(page)
   await expectNoHorizontalOverflow(page, label)
   const axe = await new AxeBuilder({ page }).withTags(TAGS).analyze()
   expect(axe.violations, `axe violations in ${label}: ${JSON.stringify(axe.violations, null, 2)}`).toEqual([])
-  expect(axe.incomplete, `axe incomplete results in ${label}: ${JSON.stringify(axe.incomplete, null, 2)}`).toEqual([])
+  const undecided = axe.incomplete.filter((result) => !onlyChallengeIcons(result))
+  expect(undecided, `axe incomplete results in ${label}: ${JSON.stringify(undecided, null, 2)}`).toEqual([])
   const contrast = await auditContrast(page)
   expect(contrast, `computed text contrast in ${label}:\n${formatContrastFailures(contrast)}`).toEqual([])
   // axe's `label` rule accepts a bare `placeholder` as an accessible name, so a
@@ -131,4 +143,18 @@ export async function driveAllStates(page: Page, viewportLabel: string): Promise
   await page.getByText('Protocol scope and extension seams').click()
   await expect(page.locator('[data-verdict="valid-lie"]')).toBeVisible()
   await scan(page, `${viewportLabel}: negative claims and vectors`)
+
+  // The Challenge: every folded part open, once with a finished batch and once with a
+  // run that stopped on an error.
+  await page.getByRole('tab', { name: 'Challenge' }).click()
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click()
+  await page.locator('#student-load-worked').click()
+  await page.locator('#student-run').click()
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 })
+  await expect(page.locator('#student-wins')).toHaveText('10')
+  await scan(page, `${viewportLabel}: finished Challenge`)
+  await page.locator('#student-code').fill('def recover(oracle) -> int:\n    raise RuntimeError("stopped on purpose")\n')
+  await page.locator('#student-run').click()
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 })
+  await scan(page, `${viewportLabel}: stopped Challenge`)
 }

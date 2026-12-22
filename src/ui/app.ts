@@ -11,7 +11,7 @@ import { initializeAbortModelPanel } from './abortModel'
 import { initializeDistributedPanel } from './distributed'
 
 type Mode = 'sum' | 'count'
-type Panel = 'protocol' | 'distributed' | 'break' | 'limits'
+type Panel = 'protocol' | 'distributed' | 'break' | 'limits' | 'challenge'
 
 interface ActiveReport {
   mode: Mode
@@ -432,6 +432,9 @@ function runRuntimeKats(): void {
   element('#kat-panel').innerHTML = `<div class="kat-summary">${claim('kat-count', rows.length, `${rows.length} official KAT checks`, 'span')}<strong class="kat-verdict ${allMatch ? 'pass' : 'fail'}" data-verdict="kat-summary" data-result="${allMatch ? 'pass' : 'reject'}" data-kat-all-match="${allMatch}">${allMatch ? 'ALL MATCH' : 'MISMATCH'}</strong></div><div class="table-wrap" role="region" aria-label="Known-answer test results" tabindex="0"><table><thead><tr><th scope="col">Pinned fixture</th><th scope="col">Source</th><th scope="col">Result</th></tr></thead><tbody>${rows.map(([name, passed]) => `<tr><td>${name}</td><td>draft-22 reference vectors</td><td><span class="kat-status ${passed ? 'pass' : 'fail'}" data-verdict="kat-row" data-result="${passed ? 'pass' : 'reject'}">${passed ? 'MATCH' : 'MISMATCH'}</span></td></tr>`).join('')}</tbody></table></div><p class="vector-meta">draft-irtf-cfrg-vdaf-22 · 14 August 2026 · Field64 · TurboSHAKE128(D=1) · one proof per report</p>`
 }
 
+/** Every address that opens the Challenge tab. */
+const CHALLENGE_LINK = /^#(challenge|student-adversary|attack-challenge|share=.*)$/
+
 function wireTabs(): void {
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="tab"]'))
   const select = (panel: Panel): void => {
@@ -444,18 +447,34 @@ function wireTabs(): void {
     })
     if (panel === 'limits') runRuntimeKats()
   }
+  /** A tab that the reader opens also changes the address, so that #challenge always means the open tab. */
+  const choose = (panel: Panel): void => {
+    if (panel === 'challenge') history.replaceState(null, '', '#challenge')
+    else if (CHALLENGE_LINK.test(location.hash)) history.replaceState(null, '', `${location.pathname}${location.search}`)
+    select(panel)
+  }
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => select(tab.dataset.panel as Panel))
+    tab.addEventListener('click', () => choose(tab.dataset.panel as Panel))
     tab.addEventListener('keydown', (event) => {
       const offset = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
       const target = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + offset + tabs.length) % tabs.length
       if (offset !== 0 || event.key === 'Home' || event.key === 'End') {
         event.preventDefault()
         tabs[target].focus()
-        select(tabs[target].dataset.panel as Panel)
+        choose(tabs[target].dataset.panel as Panel)
       }
     })
   })
+  const openChallengeLink = (): void => {
+    if (!CHALLENGE_LINK.test(location.hash)) return
+    // Earlier Challenge links in the Crypto Lab catalog used two other names.
+    if (!location.hash.startsWith('#share=')) history.replaceState(null, '', '#challenge')
+    select('challenge')
+    // On page load the panel and the icons are drawn after this line, so scroll when the page has its final height.
+    requestAnimationFrame(() => element('#challenge').scrollIntoView({ block: 'start' }))
+  }
+  openChallengeLink()
+  window.addEventListener('hashchange', openChallengeLink)
 }
 
 export function initializeApp(): void {

@@ -45,7 +45,7 @@ body::before {
 #app { width: min(1120px, calc(100% - 2rem)); margin: 0 auto; padding-bottom: 3rem; }
 #app * { box-sizing: border-box; }
 #app a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
-#app button, #app input, #app select { font: inherit; }
+#app :is(button, input, select):where(:not(#challenge *)) { font: inherit; }
 #app :is(button, input, select, summary, [tabindex]):focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
 #app code { font-family: var(--mono); overflow-wrap: anywhere; }
 [hidden] { display: none !important; }
@@ -295,6 +295,51 @@ summary { padding: .75rem .9rem; font-weight: 700; cursor: pointer; }
   .trust-table table { table-layout: fixed; }
   .trust-table :is(th, td) { overflow-wrap: anywhere; }
 }
+
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+.challenge-callout { margin: 0 0 1.4rem; padding: .7rem .9rem; border: 1px solid var(--accent); border-radius: 6px; background-color: #102017; }
+.challenge-callout a { font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent-text);
+  --student-accent-ink: var(--accent-ink);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface-raised);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-raised);
+  --student-surface-3: var(--border);
+  --student-border: var(--control-border);
+  --student-border-strong: var(--text-dim);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-dim);
+  --student-neutral: var(--text);
+  --student-neutral-bg: var(--surface-raised);
+  --student-ok: var(--accent-text);
+  --student-ok-bg: #102017;
+  --student-ok-ink: var(--text);
+  --student-warning: var(--gold);
+  --student-warning-bg: #241c0d;
+  --student-alarm: var(--danger-text);
+  --student-alarm-bg: #2a1312;
+  --student-alarm-ink: var(--text);
+  --student-mono: var(--mono);
+  --student-display: var(--sans);
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--surface);
+  scroll-margin-top: 5rem;
+}
+/* The rules for details and summary above give the folded parts a frame, so their content needs a margin. */
+#challenge summary { padding-inline: .9rem; }
+#challenge details > :not(summary) { margin-inline: .9rem; }
+#challenge details[open] { padding-bottom: .9rem; }
+/* The long explanation of the second solution has three paragraphs. */
+#challenge #student-reference-explanation { white-space: pre-line; }
+/* The browser draws the arrow. A drawn background would keep the contrast check from reading the colour. */
+#challenge select { appearance: auto; padding-right: .7rem; background-image: none; }
 
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {

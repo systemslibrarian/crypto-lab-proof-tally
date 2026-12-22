@@ -27,6 +27,9 @@ exact sensitivity-one additive mechanism on two neighboring datasets uses
 capped retry transcript, and an abort coin independent of the candidate. Every probability and
 likelihood ratio is reduced with `BigInt` rational arithmetic; this path performs no sampling.
 
+In the **Challenge**, students write the subtraction attack themselves in Python, first on exact totals
+and then on many noisy ones, and measure how often it works.
+
 This is not production crypto. It is browser-based teaching code, is not constant-time, and does not
 implement DAP transport or persistence. All three roles share one browser process, where the fixed
 demonstration verification key is visible to client code; this does not reproduce the draft's
@@ -55,6 +58,54 @@ verification-key secrecy or secure-channel assumptions.
 	with `ABORT` in the full output, publication conditioned on success, a complete capped-three retry
 	transcript, and a feedback-disabled independent-abort control.
 9. **Pinned evidence** - run three browser-visible checks against the official Count and Sum vectors.
+10. **Challenge** - write a Python program that finds one person's value from two exact totals, then from
+	many noisy ones, and compare its measured success with the predicted one.
+
+## Challenge: Find One Person's Value from Totals
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-proof-tally/#challenge) lets
+students write and run Python in the page. It has two exercises, both at advanced level.
+
+Every game invents twelve new salaries and names one person, the target. The program never receives a
+salary. It asks for full totals (all twelve people) and for replaced totals (the same total with one
+person's value replaced by zero). It must return the target's value in units of `$5,000`, as one whole
+number.
+
+| Exercise | What the program can ask for | The target's value |
+| --- | --- | --- |
+| Exact totals | 2 exact totals per game, each from twelve real `Prio3Sum` reports | 0 to 50 units, all equally likely |
+| Noisy totals | 400 noisy totals per game, each with new noise from six people | 0 or 50 units, equally likely |
+
+A game is won only when the answer is exactly the target's value. A close answer does not count. Asking
+for too many totals, an exception, a wrong return type or a timeout stops the run as an error. An error
+is never counted as a win.
+
+The predicted success rates follow from the lab's noise distribution and are computed without playing
+a game:
+
+| Program | Exact totals | Noisy totals |
+| --- | --- | --- |
+| Always the same possible answer | 2.0% | 50.0% |
+| Subtract one replaced total from one full total | 100% | 54.5% |
+| Compare the average of 400 full totals with 300, no subtraction | not possible with 2 totals | 69.1% |
+| Subtract the averages of 200 totals of each kind | not possible with 2 totals | 93.6% |
+
+The third program needs no replaced total. A full total is higher when the target has 50 units, but the
+other eleven values are unknown and new in every game, so this program stays well below the subtraction.
+
+The second exercise shows why a release rule must count releases. With `epsilon = 1`, one noisy total of
+all twelve people lets no program win more than about 73% of these games. This bound is about one
+release. The game gives 400 releases about the same people, and the bound no longer holds. The lab's own
+one-release ledger refuses a second release of the same batch, but it knows a batch only by its name.
+
+The noisy totals of the game use the lab's own noise and its shift by `4096`. They leave out the shares
+and the proofs, which do not change a total. A unit test compares them with a complete release for the
+same random bytes. The rules are in `src/challenge/tally-difference.ts`. Python runs in the browser with
+Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `proof-tally-python-kit.zip`, which plays the same games on your own
+computer. It needs Python 3.10 or newer and nothing else. Its source is in [`python/`](python/), with its
+own [README](python/README.md).
 
 ## When to Use It
 
@@ -218,9 +269,10 @@ npx playwright install chromium
 npm run test:a11y
 npm run test:verdicts
 npm run test:kills     # slow; replays all 70 recorded mutations
+npm run test:challenge-mutations     # proves that the Challenge tests notice a broken rule
 ```
 
-The suite currently contains 170 Vitest tests. It includes the official
+The suite currently contains 181 Vitest tests, 11 of them for the Challenge. It includes the official
 `XofTurboShake128`, `Prio3Count_0`, and `Prio3Sum_0` known-answer fixtures, exact serialized verifier
 shares, malformed-input rejection, proof-share tampering, aggregation, Field64 boundaries, the
 replay behaviour: that preparation accepts a replayed report a second time, that the unrefused replay
@@ -236,9 +288,15 @@ PMF and tails, both neighboring shifts, transcript normalization, a deliberately
 distribution, one-attempt postprocessing, success conditioning, all capped-three event classes,
 the independent-feedback control, observer boundaries, smaller caps, and rejected cap inputs.
 
-The Playwright gate contains 35 tests. Two drive every reachable exhibit at desktop and 380px with
+`npm test` also runs 11 tests for the Python kit, which has its own separate version of the game.
+`python/fixtures/tally-difference.json` holds the totals, random bytes and success rates that the page and
+the kit must both reproduce. A separate script computed them, without this lab's code. The Challenge rules
+also have 46 deliberate mistakes, applied one at a time. Each one changes the production build and makes a
+named test fail. The measured hashes are in `mutation-evidence-challenge.json`.
+
+The Playwright gate contains 51 tests. Two drive every reachable exhibit and the Challenge at desktop and 380px with
 reduced motion, axe WCAG 2.1 A/AA, independent text-contrast and control-boundary oracles, and reflow
-checks. Five state-integrity tests also cover keyboard navigation across all four tabs, retirement
+checks. Six state-integrity tests also cover keyboard navigation across all five tabs, retirement
 of a distributed collector view when its scenario changes, and retirement of the exact abort ledger
 when its attempt cap changes. Twenty-one claims tests independently
 recompute the displayed verifier sum, payroll aggregate,
@@ -252,6 +310,8 @@ claim test independently rebuilds all displayed rational probabilities and tight
 capped transcript distributions to one, checks the attempt count and threshold, and proves that
 rejected candidates do not enter the public analyst view. Seven
 verdict-coverage tests, and one assertion that runs after all of them, are described below.
+Fifteen tests cover the Challenge panel, most of them with real Python. They check wins, losses, errors, links, the tab and
+accessibility.
 
 ## Every Verdict and Every Measurement Is Computed, Marked, and Mutated
 
@@ -281,7 +341,7 @@ Measurements (48): `report-measurement` · `leader-share` · `helper-share` · `
 
 Coverage is derived by walking the rendered page, not from a list kept by hand. `driveEveryState()`
 visits **every option of every control that changes what renders** - both measurement types, the
-measurement input unchanged, changed and empty, all four tabs, both fixture buttons, all three
+measurement input unchanged, changed and empty, all five tabs, a finished Challenge run, both fixture buttons, all three
 attack buttons, all seven distributed scenarios, exact differencing, successful and repeated
 release, all three abort-model retry caps, and both collusion switches in both positions - each control on its own rather than the
 cross-product. It is not a test; it is the denominator the rules below are applied to, so a state it

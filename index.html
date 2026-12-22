@@ -52,6 +52,9 @@
           <p class="cl-hero-why-text">With a verification key hidden from clients, Prio3 rejects a malformed report while keeping its measurement split between servers. This single-process demo exposes a fixed test key and teaches the arithmetic, not that deployment boundary.</p>
         </aside>
       </div>
+      <aside class="challenge-callout" aria-label="Student challenge">
+        <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
+      </aside>
 
       <section class="orientation" aria-labelledby="orientation-title">
         <div><span class="section-number">00</span><h2 id="orientation-title">Privacy is not validity</h2></div>
@@ -64,6 +67,7 @@
           <button class="tab" id="tab-distributed" role="tab" aria-selected="false" aria-controls="panel-distributed" data-panel="distributed" tabindex="-1"><i data-lucide="users" aria-hidden="true"></i> Distributed DP</button>
           <button class="tab" id="tab-break" role="tab" aria-selected="false" aria-controls="panel-break" data-panel="break" tabindex="-1"><i data-lucide="triangle-alert" aria-hidden="true"></i> Break it</button>
           <button class="tab" id="tab-limits" role="tab" aria-selected="false" aria-controls="panel-limits" data-panel="limits" tabindex="-1"><i data-lucide="scan-search" aria-hidden="true"></i> Limits &amp; vectors</button>
+          <button class="tab" id="tab-challenge" role="tab" aria-selected="false" aria-controls="panel-challenge" data-panel="challenge" tabindex="-1">Challenge</button>
         </div>
       </nav>
 
@@ -247,6 +251,10 @@
           </section>
 
           <aside class="scope-warning"><i data-lucide="info" aria-hidden="true"></i><p><strong>Teaching implementation.</strong> The arithmetic and proof flow are real and vector-tested. This is not production crypto: it is not constant-time, has no DAP transport, and exposes the fixed demonstration verification key to the same browser code acting as the client. It does not reproduce the draft's key-secrecy or secure-channel assumptions.</p></aside>
+        </section>
+
+        <section id="panel-challenge" class="panel challenge-shell" role="tabpanel" aria-labelledby="tab-challenge" tabindex="0" hidden>
+          <div id="challenge"></div>
         </section>
       </main>
 

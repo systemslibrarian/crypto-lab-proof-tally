@@ -55,19 +55,23 @@ test('the displayed last payroll report is the report actually included in the t
   expect(displayedNonce).toBe(talliedNonce)
 })
 
-test('the four exhibit tabs retain keyboard selection semantics', async ({ page }) => {
+test('the exhibit tabs and the Challenge tab retain keyboard selection semantics', async ({ page }) => {
   const protocol = page.getByRole('tab', { name: 'Protocol' })
   await protocol.focus()
   await protocol.press('ArrowRight')
   await expect(page.getByRole('tab', { name: 'Distributed DP' })).toHaveAttribute('aria-selected', 'true')
   await expect(page.locator('#panel-distributed')).toBeVisible()
 
+  const challenge = page.getByRole('tab', { name: 'Challenge' })
   await page.getByRole('tab', { name: 'Distributed DP' }).press('End')
+  await expect(challenge).toHaveAttribute('aria-selected', 'true')
+  await expect(page.locator('#panel-challenge')).toBeVisible()
+  await challenge.press('ArrowLeft')
   await expect(page.getByRole('tab', { name: 'Limits & vectors' })).toHaveAttribute('aria-selected', 'true')
   await page.getByRole('tab', { name: 'Limits & vectors' }).press('Home')
   await expect(protocol).toHaveAttribute('aria-selected', 'true')
   await protocol.press('ArrowLeft')
-  await expect(page.getByRole('tab', { name: 'Limits & vectors' })).toHaveAttribute('aria-selected', 'true')
+  await expect(challenge).toHaveAttribute('aria-selected', 'true')
 })
 
 test('changing a distributed scenario retires the prior batch and collector view', async ({ page }) => {

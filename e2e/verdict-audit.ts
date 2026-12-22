@@ -247,15 +247,19 @@ export async function auditRenderedVerdicts(page: Page): Promise<RenderedMarkers
     const BARE = /^\$?\d[\d,]*(?:\.\d+)?$/
     const RESULT_REGIONS = '#mechanism, #tally-output, #distributed-exact-result, #distributed-release-result, #abort-model-result, #range-result, #tamper-result, #nonce-result, #collusion-result, #lie-result, #single-result, #kat-panel'
 
+    // The Challenge panel is a shared component. The names of its own markers begin with "student-",
+    // and challenge.spec.ts tests them. Every other marker and every rule below applies there too.
+    const SHARED_PANEL = '#challenge :is([data-verdict^="student-"], [data-claim^="student-"])'
+
     const verdicts: string[] = []
     const claims: string[] = []
     const stray: { rule: 'styling' | 'wording' | 'measurement'; tag: string; className: string; text: string }[] = []
 
     for (const element of Array.from(document.querySelectorAll<HTMLElement>('*'))) {
       const marker = element.dataset.verdict
-      if (marker !== undefined) verdicts.push(marker)
+      if (marker !== undefined && !element.matches(SHARED_PANEL)) verdicts.push(marker)
       const measurement = element.dataset.claim
-      if (measurement !== undefined) claims.push(measurement)
+      if (measurement !== undefined && !element.matches(SHARED_PANEL)) claims.push(measurement)
       if (element.closest('[data-verdict], [data-claim]')) continue
 
       const className = typeof element.className === 'string' ? element.className : ''
@@ -377,12 +381,12 @@ export async function controlOptions(page: Page): Promise<{ modes: string[]; tab
  *    changed (the verdict is retired), and empty (sharding is refused with a range error);
  *  - shard / combine / add and the payroll button: all four rail stages, and both the empty
  *    and the populated tally;
- *  - the exhibit tabs: all four panels, including every distributed-DP scenario;
+ *  - the tabs: all four exhibits, including every distributed-DP scenario, and the Challenge;
  *  - the abort-model attempt cap: one, two, and three visible attempts, each recomputed;
  *  - the three attack buttons and both fixture buttons;
  *  - the collusion checkbox: checked and unchecked, since unchecking re-renders.
  *
- * Skipped, with the reason: the tab list's arrow/Home/End keys select the same four panels
+ * Skipped, with the reason: the tab list's arrow/Home/End keys select the same five panels
  * the clicks already visit, and the `<details>` in the limits panel toggles the visibility
  * of markup that is in the DOM either way — neither reaches a state this walk misses.
  *
@@ -406,7 +410,7 @@ export async function driveEveryState(page: Page): Promise<RenderedMarkers> {
 
   const controls = await controlOptions(page)
   expect(controls.modes, 'the measurement-type options this walk was written for').toEqual(['sum', 'count'])
-  expect(controls.tabs, 'the exhibit tabs this walk was written for').toEqual(['protocol', 'distributed', 'break', 'limits'])
+  expect(controls.tabs, 'the exhibit tabs this walk was written for').toEqual(['protocol', 'distributed', 'break', 'limits', 'challenge'])
   expect(controls.scenarios, 'the distributed scenario controls must be nonempty and unique').not.toEqual([])
   expect(new Set(controls.scenarios).size, 'the distributed scenario controls must be unique').toBe(controls.scenarios.length)
   expect(controls.scenarios, 'the all-honest and threshold audit fixtures must remain reachable').toEqual(
@@ -487,6 +491,15 @@ export async function driveEveryState(page: Page): Promise<RenderedMarkers> {
   await page.getByRole('button', { name: 'Run one-report fixture' }).click()
   await expect(page.locator('[data-verdict="kat-summary"]')).toBeVisible()
   await capture('limits and vectors')
+
+  // The Challenge adds no verdict to this lab's list, before a run or after one.
+  await page.getByRole('tab', { name: 'Challenge' }).click()
+  await capture('challenge before a run')
+  await page.locator('#student-worked summary').click()
+  await page.locator('#student-load-worked').click()
+  await page.locator('#student-run').click()
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 })
+  await capture('challenge after a run')
 
   // Prio3Count is the other measurement type: it renders a bare count where Prio3Sum
   // renders money, so the tally's numbers come from a branch the walk above never took.
