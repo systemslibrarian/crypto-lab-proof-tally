@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T15:00:00.324093+00:00",
+  "checkedUtc": "2026-12-22T04:32:39.742231+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -29,6 +29,95 @@
       "citation": "B. Viguier, D. Wong (editor), G. Van Assche (editor), Q. Dang (editor), J. Daemen (editor). KangarooTwelve and TurboSHAKE. RFC 9861, 2025.",
       "catalogSearchNote": "No matching row returned by DOI and defining-title searches over both bounded halves of the catalog. Publisher metadata verified; catalog identity remains unresolved.",
       "editionNote": "RFC 9861 specifies KangarooTwelve and TurboSHAKE. It is the XOF component reference, not the VDAF draft. The four editor roles are retained separately from B. Viguier."
+    },
+    {
+      "doi": "10.1007/978-3-030-26954-8_3",
+      "title": "Zero-Knowledge Proofs on Secret-Shared Data via Fully Linear PCPs",
+      "authors": [
+        "Dan Boneh",
+        "Elette Boyle",
+        "Henry Corrigan-Gibbs",
+        "Niv Gilboa",
+        "Yuval Ishai"
+      ],
+      "editors": [],
+      "year": 2019,
+      "publisher": "Springer International Publishing",
+      "citation": "Dan Boneh, Elette Boyle, Henry Corrigan-Gibbs, Niv Gilboa, Yuval Ishai. Zero-Knowledge Proofs on Secret-Shared Data via Fully Linear PCPs. CRYPTO 2019, LNCS 11694, pp. 67–97, 2019.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/978-3-030-26954-8_3",
+      "catalogId": "EP2019-0188",
+      "checkedUtc": "2026-12-22T04:32:39.740682+00:00",
+      "crossrefDoi": "10.1007/978-3-030-26954-8_3",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-030-26954-8_3",
+      "catalogRowAtCheck": 25985,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance inferred."
+    },
+    {
+      "doi": "10.1007/11681878_14",
+      "title": "Calibrating Noise to Sensitivity in Private Data Analysis",
+      "authors": [
+        "Cynthia Dwork",
+        "Frank McSherry",
+        "Kobbi Nissim",
+        "Adam Smith"
+      ],
+      "editors": [],
+      "year": 2006,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Cynthia Dwork, Frank McSherry, Kobbi Nissim, Adam Smith. Calibrating Noise to Sensitivity in Private Data Analysis. TCC 2006, LNCS 3876, pp. 265–284, 2006.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/11681878_14",
+      "catalogId": "CL16776",
+      "checkedUtc": "2026-12-22T04:32:39.741427+00:00",
+      "crossrefDoi": "10.1007/11681878_14",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/11681878_14",
+      "editionNote": "Publisher notes a copyright-line correction; this is the original chapter DOI, not the separate erratum DOI.",
+      "errataSource": "https://doi.org/10.1007/978-3-540-32732-5_32",
+      "catalogRowAtCheck": 41708,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance inferred."
+    },
+    {
+      "doi": "10.1007/11761679_29",
+      "title": "Our Data, Ourselves: Privacy Via Distributed Noise Generation",
+      "authors": [
+        "Cynthia Dwork",
+        "Krishnaram Kenthapadi",
+        "Frank McSherry",
+        "Ilya Mironov",
+        "Moni Naor"
+      ],
+      "editors": [],
+      "year": 2006,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Cynthia Dwork, Krishnaram Kenthapadi, Frank McSherry, Ilya Mironov, Moni Naor. Our Data, Ourselves: Privacy Via Distributed Noise Generation. EUROCRYPT 2006, LNCS 4004, pp. 486–503, 2006.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/11761679_29",
+      "catalogId": "CL16378",
+      "checkedUtc": "2026-12-22T04:32:39.741834+00:00",
+      "crossrefDoi": "10.1007/11761679_29",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/11761679_29",
+      "editionNote": "Publisher notes a copyright-line correction; the original chapter DOI is retained separately from its erratum.",
+      "errataSource": "https://doi.org/10.1007/978-3-540-34547-3_36",
+      "catalogRowAtCheck": 41310,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance inferred."
+    },
+    {
+      "doi": "10.6028/NIST.FIPS.202",
+      "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "editors": [],
+      "year": 2015,
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "citation": "National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, NIST, 2015.",
+      "officialSource": "https://csrc.nist.gov/pubs/fips/202/final",
+      "catalogId": "CL11472",
+      "checkedUtc": "2026-12-22T04:32:39.742153+00:00",
+      "crossrefDoi": "10.6028/nist.fips.202",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.202",
+      "editionNote": "Identifies the August 2015 final publication. The official NIST page notes an update plan and a non-normative Appendix B typographical correction; no revised standard or TurboSHAKE conformance is inferred.",
+      "errataSource": "https://csrc.nist.gov/pubs/fips/202/final",
+      "catalogRowAtCheck": 35038,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance inferred."
     }
   ],
   "otherReferences": [
@@ -54,5 +143,44 @@
       "version": "draft-irtf-cfrg-vdaf-22",
       "editionNote": "The catalog title match EP2023-0130 is a 2023 ePrint by Hannah Davis, not this four-author IRTF draft. No catalog identity is assigned by title alone."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T04:32:39.742199+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.1007/978-3-030-26954-8_3",
+        "catalogId": "EP2019-0188",
+        "catalogRowAtCheck": 25985,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance inferred.",
+        "selectionReason": "Original fully linear proof construction for statements about secret-shared data, providing the proof-system lineage behind Prio3 report validation. The pinned VDAF draft separately defines the concrete Prio3Count and Prio3Sum protocols implemented here."
+      },
+      {
+        "doi": "10.1007/11681878_14",
+        "catalogId": "CL16776",
+        "catalogRowAtCheck": 41708,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance inferred.",
+        "selectionReason": "Foundational sensitivity-based noise calibration for the differential-privacy lesson. The lab separately fixes its replace-one adjacency, bounded inputs, discrete noise distribution and one-release policy; this citation does not certify that teaching composition."
+      },
+      {
+        "doi": "10.1007/11761679_29",
+        "catalogId": "CL16378",
+        "catalogRowAtCheck": 41310,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance inferred.",
+        "selectionReason": "Original distributed-noise generation work connects multiparty computation with statistical privacy. It supplies broader construction context; the lab’s participant-contributed discrete-Laplace lesson is a distinct composition and does not implement these distributed sampling protocols."
+      },
+      {
+        "doi": "10.6028/NIST.FIPS.202",
+        "catalogId": "CL11472",
+        "catalogRowAtCheck": 35038,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance inferred.",
+        "selectionReason": "Defines the Keccak-p permutation family underlying the TurboSHAKE128 core. RFC 9861 separately specifies its reduced-round use, domain separation and XOF interface; TurboSHAKE128 is not the FIPS 202 SHAKE128 function."
+      }
+    ]
+  },
+  "enrichmentScope": "Four catalog-linked DOI readings for fully linear proofs, established differential-privacy foundations and the Keccak-p implementation component. The VDAF draft and TurboSHAKE RFC remain the exact protocol/component baselines. No abort-leakage research, cryptanalytic work or scientific acceptance changes."
 }

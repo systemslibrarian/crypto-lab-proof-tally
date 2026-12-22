@@ -17,5 +17,37 @@
     "checkedUtc": "2026-12-21",
     "label": "TurboSHAKE component",
     "note": "The TurboSHAKE and KangarooTwelve XOF specification. RFC 9861 is an Informational component reference, separate from the VDAF draft."
+  },
+  {
+    "label": "Fully linear proof foundation",
+    "citation": "Dan Boneh, Elette Boyle, Henry Corrigan-Gibbs, Niv Gilboa, Yuval Ishai. Zero-Knowledge Proofs on Secret-Shared Data via Fully Linear PCPs. CRYPTO 2019, LNCS 11694, pp. 67–97, 2019.",
+    "doi": "10.1007/978-3-030-26954-8_3",
+    "catalogId": "EP2019-0188",
+    "checkedUtc": "2026-12-22",
+    "note": "Original fully linear proof construction for statements about secret-shared data, providing the proof-system lineage behind Prio3 report validation. The pinned VDAF draft separately defines the concrete Prio3Count and Prio3Sum protocols implemented here."
+  },
+  {
+    "label": "Sensitivity and privacy noise",
+    "citation": "Cynthia Dwork, Frank McSherry, Kobbi Nissim, Adam Smith. Calibrating Noise to Sensitivity in Private Data Analysis. TCC 2006, LNCS 3876, pp. 265–284, 2006.",
+    "doi": "10.1007/11681878_14",
+    "catalogId": "CL16776",
+    "checkedUtc": "2026-12-22",
+    "note": "Foundational sensitivity-based noise calibration for the differential-privacy lesson. The lab separately fixes its replace-one adjacency, bounded inputs, discrete noise distribution and one-release policy; this citation does not certify that teaching composition."
+  },
+  {
+    "label": "Distributed privacy-noise construction",
+    "citation": "Cynthia Dwork, Krishnaram Kenthapadi, Frank McSherry, Ilya Mironov, Moni Naor. Our Data, Ourselves: Privacy Via Distributed Noise Generation. EUROCRYPT 2006, LNCS 4004, pp. 486–503, 2006.",
+    "doi": "10.1007/11761679_29",
+    "catalogId": "CL16378",
+    "checkedUtc": "2026-12-22",
+    "note": "Original distributed-noise generation work connects multiparty computation with statistical privacy. It supplies broader construction context; the lab’s participant-contributed discrete-Laplace lesson is a distinct composition and does not implement these distributed sampling protocols."
+  },
+  {
+    "label": "Keccak-p permutation specification",
+    "citation": "National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, NIST, 2015.",
+    "doi": "10.6028/NIST.FIPS.202",
+    "catalogId": "CL11472",
+    "checkedUtc": "2026-12-22",
+    "note": "Defines the Keccak-p permutation family underlying the TurboSHAKE128 core. RFC 9861 separately specifies its reduced-round use, domain separation and XOF interface; TurboSHAKE128 is not the FIPS 202 SHAKE128 function."
   }
 ]
