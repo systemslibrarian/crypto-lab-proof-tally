@@ -24,7 +24,7 @@
     "doi": "10.48550/arXiv.1703.06255",
     "catalogId": "ARX-1703.06255v1",
     "checkedUtc": "2026-12-23",
-    "note": "Introduces Prio: clients split private values among servers that learn only the aggregate while at least one server is honest, and secret-shared non-interactive proofs stop faulty or malicious clients from corrupting the result. Prio3 in this lab descends from it; the Break it exhibit tests that robustness, and its collusion switch drops the honest-server assumption."
+    "note": "Introduces Prio: a few servers compute aggregate statistics over clients' private values and, as long as at least one server is honest, learn nearly nothing beyond what the aggregate reveals; secret-shared non-interactive proofs (SNIPs) protect the result from faulty or malicious clients. Prio3 in this lab descends from it; the Break it exhibit tests that robustness, and its collusion switch drops the honest-server assumption."
   },
   {
     "label": "Fully linear proof foundation",
@@ -40,7 +40,7 @@
     "doi": "10.1145/773153.773173",
     "catalogId": null,
     "checkedUtc": "2026-12-23",
-    "note": "Gives a polynomial-time algorithm that reconstructs a database from noisy subset-sum answers, and shows that perturbation smaller than about the square root of the number of records always violates privacy. It is the research behind the exact-release differencing exhibit and the Challenge, where totals over the same people reveal one person's value."
+    "note": "Gives a polynomial-time algorithm that reconstructs a database from noisy subset-sum answers, and shows that perturbation smaller than about the square root of the number of records always violates privacy. The exact-release exhibit and the Challenge ask the simplest such queries, a total over all twelve people and one over all but one, and recover one person's value by subtraction or, under noise, by averaging many answers."
   },
   {
     "label": "Sensitivity and privacy noise",
