@@ -19,12 +19,28 @@
     "note": "The TurboSHAKE and KangarooTwelve XOF specification. RFC 9861 is an Informational component reference, separate from the VDAF draft."
   },
   {
+    "label": "Original Prio system",
+    "citation": "Henry Corrigan-Gibbs, Dan Boneh. Prio: Private, Robust, and Scalable Computation of Aggregate Statistics. USENIX NSDI 2017; full version arXiv:1703.06255, 2017.",
+    "doi": "10.48550/arXiv.1703.06255",
+    "catalogId": "ARX-1703.06255v1",
+    "checkedUtc": "2026-12-23",
+    "note": "Introduces Prio: clients split private values among servers that learn only the aggregate while at least one server is honest, and secret-shared non-interactive proofs stop faulty or malicious clients from corrupting the result. Prio3 in this lab descends from it; the Break it exhibit tests that robustness, and its collusion switch drops the honest-server assumption."
+  },
+  {
     "label": "Fully linear proof foundation",
     "citation": "Dan Boneh, Elette Boyle, Henry Corrigan-Gibbs, Niv Gilboa, Yuval Ishai. Zero-Knowledge Proofs on Secret-Shared Data via Fully Linear PCPs. CRYPTO 2019, LNCS 11694, pp. 67–97, 2019.",
     "doi": "10.1007/978-3-030-26954-8_3",
     "catalogId": "EP2019-0188",
     "checkedUtc": "2026-12-22",
     "note": "Original fully linear proof construction for statements about secret-shared data, providing the proof-system lineage behind Prio3 report validation. The pinned VDAF draft separately defines the concrete Prio3Count and Prio3Sum protocols implemented here."
+  },
+  {
+    "label": "Reconstruction from noisy totals",
+    "citation": "Irit Dinur, Kobbi Nissim. Revealing information while preserving privacy. PODS 2003, pp. 202–210, 2003.",
+    "doi": "10.1145/773153.773173",
+    "catalogId": null,
+    "checkedUtc": "2026-12-23",
+    "note": "Gives a polynomial-time algorithm that reconstructs a database from noisy subset-sum answers, and shows that perturbation smaller than about the square root of the number of records always violates privacy. It is the research behind the exact-release differencing exhibit and the Challenge, where totals over the same people reveal one person's value."
   },
   {
     "label": "Sensitivity and privacy noise",
@@ -41,6 +57,14 @@
     "catalogId": "CL16378",
     "checkedUtc": "2026-12-22",
     "note": "Original distributed-noise generation work connects multiparty computation with statistical privacy. It supplies broader construction context; the lab’s participant-contributed discrete-Laplace lesson is a distinct composition and does not implement these distributed sampling protocols."
+  },
+  {
+    "label": "Timing and floating-point attacks on privacy noise",
+    "citation": "Jiankai Jin, Eleanor McMurtry, Benjamin I. P. Rubinstein, Olga Ohrimenko. Are We There Yet? Timing and Floating-Point Attacks on Differential Privacy Systems. IEEE S&P 2022, pp. 473–488, 2022.",
+    "doi": "10.1109/SP46214.2022.9833672",
+    "catalogId": "CL27601",
+    "checkedUtc": "2026-12-23",
+    "note": "Carries Mironov's floating-point attack on the Laplace mechanism over to the Gaussian mechanism, and shows that the time taken to draw discrete Laplace or Gaussian noise predicts its size, enough to recover a value protected in a private sum. This lab's discrete-Laplace sampler is exact and integer-only, which avoids the floating-point flaw, but it is not constant-time."
   },
   {
     "label": "Keccak-p permutation specification",

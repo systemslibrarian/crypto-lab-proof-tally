@@ -118,6 +118,61 @@
       "errataSource": "https://csrc.nist.gov/pubs/fips/202/final",
       "catalogRowAtCheck": 35038,
       "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance inferred."
+    },
+    {
+      "doi": "10.48550/arXiv.1703.06255",
+      "title": "Prio: Private, Robust, and Scalable Computation of Aggregate Statistics",
+      "authors": [
+        "Henry Corrigan-Gibbs",
+        "Dan Boneh"
+      ],
+      "editors": [],
+      "year": 2017,
+      "venue": "arXiv (full version of the USENIX NSDI 2017 paper)",
+      "citation": "Henry Corrigan-Gibbs, Dan Boneh. Prio: Private, Robust, and Scalable Computation of Aggregate Statistics. USENIX NSDI 2017; full version arXiv:1703.06255, 2017.",
+      "catalogId": "ARX-1703.06255v1",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arxiv.1703.06255",
+      "catalogIdentityStatus": "Title, year, first author and DOI match catalog row ARX-1703.06255v1 and OpenAlex on 2026-12-23.",
+      "editionNote": "The paper appeared at USENIX NSDI 2017, which assigns no DOI; the arXiv DOI identifies the full version. OpenAlex lists it as a 2017 preprint."
+    },
+    {
+      "doi": "10.1145/773153.773173",
+      "title": "Revealing information while preserving privacy",
+      "authors": [
+        "Irit Dinur",
+        "Kobbi Nissim"
+      ],
+      "editors": [],
+      "year": 2003,
+      "venue": "Proceedings of the 22nd ACM SIGMOD-SIGACT-SIGART Symposium on Principles of Database Systems (PODS 2003)",
+      "publisher": "ACM",
+      "pages": "202–210",
+      "citation": "Irit Dinur, Kobbi Nissim. Revealing information while preserving privacy. PODS 2003, pp. 202–210, 2003.",
+      "catalogId": null,
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/773153.773173",
+      "catalogSearchNote": "No catalog row matched this DOI or title on 2026-12-23; title, year and authors checked against OpenAlex only."
+    },
+    {
+      "doi": "10.1109/SP46214.2022.9833672",
+      "title": "Are We There Yet? Timing and Floating-Point Attacks on Differential Privacy Systems",
+      "authors": [
+        "Jiankai Jin",
+        "Eleanor McMurtry",
+        "Benjamin I. P. Rubinstein",
+        "Olga Ohrimenko"
+      ],
+      "editors": [],
+      "year": 2022,
+      "venue": "2022 IEEE Symposium on Security and Privacy (SP)",
+      "publisher": "IEEE",
+      "pages": "473–488",
+      "citation": "Jiankai Jin, Eleanor McMurtry, Benjamin I. P. Rubinstein, Olga Ohrimenko. Are We There Yet? Timing and Floating-Point Attacks on Differential Privacy Systems. IEEE S&P 2022, pp. 473–488, 2022.",
+      "catalogId": "CL27601",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp46214.2022.9833672",
+      "catalogIdentityStatus": "Title, year, first author and DOI match catalog row CL27601 and OpenAlex on 2026-12-23."
     }
   ],
   "otherReferences": [
