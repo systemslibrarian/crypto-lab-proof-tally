@@ -42,7 +42,6 @@
     <div id="app" tabindex="-1">
       <div class="cl-hero">
         <div class="cl-hero-main">
-          <p class="eyebrow">PRIVATE AGGREGATION, PROVEN</p>
           <h1 class="cl-hero-title">Proof Tally</h1>
           <p class="cl-hero-sub">Verifiable aggregation · Prio3 · VDAF</p>
           <p class="cl-hero-desc">Split a salary into two shares, verify it without exposing the input, then compare an exact total with a bounded distributed-noise release.</p>
@@ -62,12 +61,12 @@
       </section>
 
       <nav class="exhibit-nav" aria-label="Proof Tally exhibits">
-        <div class="tab-list" role="tablist" aria-label="Exhibits">
-          <button class="tab active" id="tab-protocol" role="tab" aria-selected="true" aria-controls="panel-protocol" data-panel="protocol"><i data-lucide="split" aria-hidden="true"></i> Protocol</button>
-          <button class="tab" id="tab-distributed" role="tab" aria-selected="false" aria-controls="panel-distributed" data-panel="distributed" tabindex="-1"><i data-lucide="users" aria-hidden="true"></i> Distributed DP</button>
-          <button class="tab" id="tab-break" role="tab" aria-selected="false" aria-controls="panel-break" data-panel="break" tabindex="-1"><i data-lucide="triangle-alert" aria-hidden="true"></i> Break it</button>
-          <button class="tab" id="tab-limits" role="tab" aria-selected="false" aria-controls="panel-limits" data-panel="limits" tabindex="-1"><i data-lucide="scan-search" aria-hidden="true"></i> Limits &amp; vectors</button>
-          <button class="tab" id="tab-challenge" role="tab" aria-selected="false" aria-controls="panel-challenge" data-panel="challenge" tabindex="-1">Challenge</button>
+        <div class="exhibit-strip" role="tablist" aria-label="Exhibits">
+          <button class="exhibit-strip-item active" id="tab-protocol" role="tab" aria-selected="true" aria-controls="panel-protocol" data-panel="protocol"><span class="exhibit-strip-num" aria-hidden="true">01</span> Protocol</button>
+          <button class="exhibit-strip-item" id="tab-distributed" role="tab" aria-selected="false" aria-controls="panel-distributed" data-panel="distributed" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">02</span> Distributed DP</button>
+          <button class="exhibit-strip-item" id="tab-break" role="tab" aria-selected="false" aria-controls="panel-break" data-panel="break" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">03</span> Break it</button>
+          <button class="exhibit-strip-item" id="tab-limits" role="tab" aria-selected="false" aria-controls="panel-limits" data-panel="limits" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">04</span> Limits &amp; vectors</button>
+          <button class="exhibit-strip-item" id="tab-challenge" role="tab" aria-selected="false" aria-controls="panel-challenge" data-panel="challenge" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">05</span> Challenge</button>
         </div>
       </nav>
 
@@ -262,8 +261,8 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction specifications and implementation references for the components and comparisons named below.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
       <li><strong>VDAF construction baseline.</strong> Richard Barnes, David Cook, Christopher Patton, Phillipp Schoppmann. Verifiable Distributed Aggregation Functions. draft-irtf-cfrg-vdaf-22, Internet-Draft (work in progress), 14 August 2026. <a href="https://datatracker.ietf.org/doc/draft-irtf-cfrg-vdaf/22/" target="_blank" rel="noopener noreferrer">Versioned Internet-Draft</a>. The lab’s pinned Prio3 draft baseline, separately identified from the TurboSHAKE component RFC.</li>
       <li><strong>TurboSHAKE component.</strong> B. Viguier, D. Wong (editor), G. Van Assche (editor), Q. Dang (editor), J. Daemen (editor). KangarooTwelve and TurboSHAKE. RFC 9861, 2025. <a href="https://doi.org/10.17487/RFC9861" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9861</a>. The TurboSHAKE and KangarooTwelve XOF specification. RFC 9861 is an Informational component reference, separate from the VDAF draft.</li>
       <li><strong>Original Prio system.</strong> Henry Corrigan-Gibbs, Dan Boneh. Prio: Private, Robust, and Scalable Computation of Aggregate Statistics. USENIX NSDI 2017; full version arXiv:1703.06255, 2017. <a href="https://doi.org/10.48550/arXiv.1703.06255" target="_blank" rel="noopener noreferrer">doi:10.48550/arXiv.1703.06255</a>. Introduces Prio: clients split private values among servers that learn only the aggregate while at least one server is honest, and secret-shared non-interactive proofs stop faulty or malicious clients from corrupting the result. Prio3 in this lab descends from it; the Break it exhibit tests that robustness, and its collusion switch drops the honest-server assumption.</li>
@@ -278,8 +277,20 @@
 
 <!-- END GENERATED FURTHER READING -->
 
-<footer class="scripture-footer">
-        <p class="footer-links">Related demos: <a href="https://systemslibrarian.github.io/crypto-lab-silent-tally/">Silent Tally</a> · <a href="https://systemslibrarian.github.io/crypto-lab-dp-noise/">DP Noise</a> · <a href="https://systemslibrarian.github.io/crypto-lab-jevil/">Jevil</a></p>
+      <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-silent-tally/">Silent Tally</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-dp-noise/">DP Noise</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-jevil/">Jevil</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+
+      <footer class="scripture-footer">
         <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
       </footer>
     </div>

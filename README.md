@@ -254,12 +254,6 @@ npm run build
 npm run preview -- --port 4686
 ```
 
-## Related Demos
-
-- [Silent Tally](https://systemslibrarian.github.io/crypto-lab-silent-tally/) - private aggregation vocabulary
-- [DP Noise](https://systemslibrarian.github.io/crypto-lab-dp-noise/) - privacy for released aggregates
-- [Jevil](https://systemslibrarian.github.io/crypto-lab-jevil/) - Goldilocks field arithmetic
-
 ## Build & Verify
 
 ```bash
@@ -457,15 +451,11 @@ paths. The distributed lesson's stronger six-honest activation bound deliberatel
 scale is large relative to a twelve-person payroll; the page reports the observed error and makes no
 production utility or performance claim.
 
----
-
-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
 
 - **VDAF construction baseline.** Richard Barnes, David Cook, Christopher Patton, Phillipp Schoppmann. Verifiable Distributed Aggregation Functions. draft-irtf-cfrg-vdaf-22, Internet-Draft (work in progress), 14 August 2026. [Versioned Internet-Draft](https://datatracker.ietf.org/doc/draft-irtf-cfrg-vdaf/22/). The lab’s pinned Prio3 draft baseline, separately identified from the TurboSHAKE component RFC.
 - **TurboSHAKE component.** B. Viguier, D. Wong (editor), G. Van Assche (editor), Q. Dang (editor), J. Daemen (editor). KangarooTwelve and TurboSHAKE. RFC 9861, 2025. [doi:10.17487/RFC9861](https://doi.org/10.17487/RFC9861). The TurboSHAKE and KangarooTwelve XOF specification. RFC 9861 is an Informational component reference, separate from the VDAF draft.
@@ -479,4 +469,20 @@ production utility or performance claim.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Silent Tally](https://systemslibrarian.github.io/crypto-lab-silent-tally/)
+- [DP Noise](https://systemslibrarian.github.io/crypto-lab-dp-noise/)
+- [Jevil](https://systemslibrarian.github.io/crypto-lab-jevil/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+---
+
+*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

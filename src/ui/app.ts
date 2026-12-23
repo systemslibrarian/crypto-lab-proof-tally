@@ -454,7 +454,11 @@ function wireTabs(): void {
     select(panel)
   }
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => choose(tab.dataset.panel as Panel))
+    tab.addEventListener('click', () => {
+      choose(tab.dataset.panel as Panel)
+      // A click also brings the panel's top to just under the sticky top bar (its scroll-margin-top).
+      element(`#panel-${tab.dataset.panel}`).scrollIntoView({ block: 'start' })
+    })
     tab.addEventListener('keydown', (event) => {
       const offset = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
       const target = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + offset + tabs.length) % tabs.length

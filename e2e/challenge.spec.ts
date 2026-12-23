@@ -102,7 +102,8 @@ test.describe('Python Challenge in this lab', () => {
     await page.goto('.');
     const tab = page.getByRole('tab', { name: 'Challenge' });
     await expect(page.locator('#panel-challenge')).toBeHidden();
-    await expect(page.locator('[role="tab"]').last()).toHaveText('Challenge');
+    // The strip's number (05) is aria-hidden, so the last tab is named by its title alone.
+    await expect(page.locator('[role="tab"]').last()).toHaveAccessibleName('Challenge');
     await tab.click();
     await expect(page).toHaveURL(/#challenge$/);
     await expect(page.locator('#panel-challenge')).toBeVisible();
