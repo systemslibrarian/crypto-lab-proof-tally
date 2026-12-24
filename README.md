@@ -282,7 +282,7 @@ PMF and tails, both neighboring shifts, transcript normalization, a deliberately
 distribution, one-attempt postprocessing, success conditioning, all capped-three event classes,
 the independent-feedback control, observer boundaries, smaller caps, and rejected cap inputs.
 
-`npm test` also runs 11 tests for the Python kit, which has its own separate version of the game.
+`npm test` also runs 18 tests for the Python kit, which has its own separate version of the game.
 `python/fixtures/tally-difference.json` holds the totals, random bytes and success rates that the page and
 the kit must both reproduce. A separate script computed them, without this lab's code. The Challenge rules
 also have 46 deliberate mistakes, applied one at a time. Each one changes the production build and makes a

@@ -42,12 +42,17 @@ python3 run_game.py starters/noisy_totals.py --trials 100
 With up to 20 games, `run_game.py` prints what happened in each game. At the end it always prints your
 success rate and a 95% interval, a range that very probably contains the true rate.
 
+As on the page, your program runs in its own Python process and gets only the methods of the oracle.
+The secret values stay in the other process. Your program may use 4 seconds for each game. An error, a
+broken rule or more time than that ends the whole run, and the stopped game is not a win and not a loss.
+
 ## What is in the kit
 
 - `starters/`: programs for you to finish.
 - `solutions/`: one worked solution for each exercise. Try it yourself first.
 - `oracle.py`: the salaries, the totals, the noise and the rules of the game.
 - `run_game.py`: plays the games and counts the wins.
+- `labkit/separate_process.py`: runs your program in its own process.
 - `labkit/`: small helper functions. You do not need to read it.
 - `tests/` and `fixtures/`: checks for the kit itself. Run them with
   `python3 -m unittest discover -s tests`.
